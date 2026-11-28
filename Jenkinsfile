@@ -1,3 +1,10 @@
+library identifier: 'jenkins-shared-library@master', retriever: modernSCM(
+    [$class: 'GitSCMSource',
+    remote: 'https://github.com/Ayobami-ANDROID/jenkins-shared-library.git',
+    credentialsID: 'github-token'
+    ]
+)
+
 pipeline {
     agent any
     tools {
