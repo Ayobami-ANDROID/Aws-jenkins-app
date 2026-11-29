@@ -10,11 +10,10 @@ pipeline {
     tools {
         maven 'maven-3.9'
     }
-    environment{
+    environment {
         IMAGE_NAME = 'aydev123/demo-app:java-maven-1.0'
     }
     stages {
-       
         stage('build app') {
             steps {
                 script {
@@ -37,14 +36,13 @@ pipeline {
             steps {
                 script {
                     echo 'deploying the docker image to EC2'
-                    def dockerCmd = "docker run -d -p 8080:8080 ${env.IMAGE_NAME}"
-                    sshagent(['ec2-server-key']){
-                        sh "ssh -o StrictHostKeyChecking=no ec2-user@51.21.167.214 ${dockerCmd}"
-
+                    def dockerComposeCmd = 'docker-compose -f docker-compose.yaml up --detach'
+                    sshagent(['ec2-server-key']) {
+                        sh 'scp docker-compose.yaml ec2-user@51.21.167.214:/home/ec2-user'
+                        sh "ssh -o StrictHostKeyChecking=no ec2-user@51.21.167.214 ${dockerComposeCmd}"
                     }
                 }
             }
         }
-       
     }
 }
